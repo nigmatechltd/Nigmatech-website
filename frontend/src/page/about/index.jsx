@@ -194,7 +194,7 @@ function About() {
 
       
 
-      <section className="bg-[radial-gradient(ellipse_at_78%_20%,rgba(191,227,231,0.25),transparent_42%),#f3f6f5] py-16 sm:py-24">
+      {/* <section className="bg-[radial-gradient(ellipse_at_78%_20%,rgba(191,227,231,0.25),transparent_42%),#f3f6f5] py-16 sm:py-24">
         <div className="mx-auto w-[min(1220px,calc(100%-40px))] sm:w-[min(1220px,calc(100%-64px))]">
           <p className="text-3xl font-bold text-nigma-teal-dark">The team</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-[40px]">The people behind the software</h2>
@@ -238,7 +238,7 @@ function About() {
             </CardContent>
           </Card>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }

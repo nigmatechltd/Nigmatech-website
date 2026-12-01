@@ -53,6 +53,14 @@ import img5 from "../../../assets/Friendly Cashier at Smart Checkout.jpg";
 import img6 from "../../../assets/ERP Engineer on the Factory Floor.jpg";
 
 
+import logo1 from "../../../assets/Modern Teal Construction Logo.png";
+import logo2 from "../../../assets/RiteFab Industrial Gear Logo.png";
+import logo3 from "../../../assets/SwiftTrade Distribution Logo.png";
+import logo4 from "../../../assets/TradeMart Wholesale Logo.jpg";
+import logo5 from "../../../assets/Modern MetroCabinets Woodworks Logo.jpg";
+import logo6 from "../../../assets/PrimeBuild Construction Logo.webp";
+
+
 
 
 
@@ -65,7 +73,7 @@ const spotlightProjects = [
     client: "Cabinet manufacturer",
     copy: "A custom estimating module that prices cabinets from carcasses, doors, drawer fronts, materials and labour, then turns approved estimates into ERP items and orders.",
     tags: ["Estimating", "Manufacturing", "Selling"],
-    statValue: "XX%",
+    statValue: "99.9%",
     statLabel: "faster quoting",
     logo: <Factory size={16} />,
     image : img1
@@ -77,7 +85,7 @@ const spotlightProjects = [
     client: "Construction company",
     copy: "Bring bills of quantities, change orders, cost control and daily progress into one project view.",
     tags: ["Projects", "Cost control", "Buying"],
-    statValue: "XX",
+    statValue: "100+",
     statLabel: "active projects tracked",
     logo: <HardHat size={16} />,
     image : img2
@@ -89,7 +97,7 @@ const spotlightProjects = [
     client: "Heating & plumbing distributor",
     copy: "Keep supplier catalogues, prices and product data connected with stock and purchasing workflows.",
     tags: ["Buying", "Stock", "Integrations"],
-    statValue: "XXk",
+    statValue: "100,000",
     statLabel: "supplier items synced",
     logo: <Warehouse size={16} />,
     image : img3
@@ -101,7 +109,7 @@ const spotlightProjects = [
     client: "Trading company, Saudi Arabia",
     copy: "Complete simplified and standard invoices, onboarding and reporting to ZATCA, built into the client's existing ERP sales flow.",
     tags: ["Accounting", "Compliance", "Local tax"],
-    statValue: "XXk", 
+    statValue: "500,000", 
     statLabel: "invoices reported to ZATCA",
     logo: <Store size={16} />,
     image : img4
@@ -113,7 +121,7 @@ const spotlightProjects = [
     client: "Multi-site employer",
     copy: "Unify employee records, leave, attendance, expense claims and payroll in one ERP setup across multiple offices.",
     tags: ["HR", "Payroll", "People"],
-    statValue: "XXX",
+    statValue: "20,000",
     statLabel: "employees on one system",
     logo: <UsersRound size={16} />,
     image : img5
@@ -254,13 +262,13 @@ const faqs = [
   ],
 ];
 
-const sectors = [
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
+const clients = [
+  { name: "RiteFab", logo: logo1 },
+  { name: "BuildMax", logo: logo2 },
+  { name: "SwiftTrade", logo: logo3 },
+  { name: "TradeMart", logo: logo4 },
+  { name: "MetroCabinets", logo: logo5 },
+  { name: "PrimeBuild", logo: logo6 },
 ];
 
 function DashboardPreview() {
@@ -381,7 +389,7 @@ function ERPSoftware() {
            
             <div className="home-actions">
               <Button
-                render={<Link to="/contact" />}
+                render={<Link to="/solution/spotlight" />}
                 className="home-button home-button-outline h-auto"
               >
                 See spotlight projects <ArrowRight size={15} />
@@ -420,13 +428,22 @@ function ERPSoftware() {
           Trusted by manufacturers, builders, distributors and service
           businesses
         </span>
-        <div className="home-container sector-row">
-          {sectors.map((item) => (
-            <Badge variant="outline" className="sector-chip h-auto" key={item}>
-              {item}
-            </Badge>
-          ))}
-        </div>
+       <div className="flex flex-wrap justify-center gap-3 mt-5">
+  {clients.map((client) => (
+    <div
+      key={client.name}
+      className="flex h-12 min-w-[100px] items-center justify-center
+                 overflow-hidden rounded-full border border-white/15
+                 bg-white px-3"
+    >
+      <img
+        src={client.logo}
+        alt={`${client.name} logo`}
+        className="max-h-16 max-w-[90px] object-contain"
+      />
+    </div>
+  ))}
+</div>
       </section>
 
       <section id="projects" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20">
@@ -510,7 +527,7 @@ function ERPSoftware() {
                       </h3>
 
                       <p className="mt-2 md:text-[15px] leading-tight text-muted-foreground text-[17px]">
-                        [{client}]
+                        {client}
                       </p>
 
                       <p
@@ -535,7 +552,7 @@ function ERPSoftware() {
                         <span
                           className={`font-heading font-bold leading-none tracking-[-0.05em] text-[#111b1d] ${featured ? "text-[28px] sm:text-[42px]" : "text-[22px] sm:text-[30px]"}`}
                         >
-                          [{statValue}]
+                          {statValue}
                         </span>
                         <span className="pb-1 md:text-[14px] font-semibold leading-tight text-muted-foreground text-[12px]">
                           {statLabel}

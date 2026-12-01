@@ -25,13 +25,20 @@ import ERPSoftwareImage from '../../assets/NigmaTech ERP Integration Hub.png'
 import CustomSoftwareImage from '../../assets/wide_modern_flat_soft_3d_isometric_style_ui_illust.png'
 import ManufacturingImage from '../../assets/Manufacturing Image.png'
 
-const sectors = [
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
-  "client logo",
+import logo1 from "../../assets/Modern Teal Construction Logo.png";
+import logo2 from "../../assets/RiteFab Industrial Gear Logo.png";
+import logo3 from "../../assets/SwiftTrade Distribution Logo.png";
+import logo4 from "../../assets/TradeMart Wholesale Logo.jpg";
+import logo5 from "../../assets/Modern MetroCabinets Woodworks Logo.jpg";
+import logo6 from "../../assets/PrimeBuild Construction Logo.webp";
+
+const clients = [
+  { name: "RiteFab", logo: logo1 },
+  { name: "BuildMax", logo: logo2 },
+  { name: "SwiftTrade", logo: logo3 },
+  { name: "TradeMart", logo: logo4 },
+  { name: "MetroCabinets", logo: logo5 },
+  { name: "PrimeBuild", logo: logo6 },
 ];
 
 const solutions = [
@@ -277,14 +284,22 @@ function Home() {
 
       <section className="sector-strip" aria-label="Industries served">
         <span className="sector-intro">Trusted by manufacturers, builders, distributors and service businesses</span>
-        <div className="home-container sector-row">
-          
-          {sectors.map((item) => (
-            <Badge variant="outline" className="sector-chip h-auto" key={item}>
-              {item}
-            </Badge>
-          ))}
-        </div>
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
+  {clients.map((client) => (
+    <div
+      key={client.name}
+      className="flex h-12 min-w-[100px] items-center justify-center
+                 overflow-hidden rounded-full border border-white/15
+                 bg-white px-3"
+    >
+      <img
+        src={client.logo}
+        alt={`${client.name} logo`}
+        className="max-h-16 max-w-[90px] object-contain"
+      />
+    </div>
+  ))}
+</div>
       </section>
 
       <section className="home-section intro-section">
